@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
+import androidx.core.graphics.createBitmap
 import pro.edgevision.lab.vision.FacePoint
 
 private val targetLandmarks = listOf(
@@ -42,7 +43,7 @@ internal fun alignedFace(image: Bitmap, points: List<FacePoint>): ByteArray {
             0f, 0f, 1f,
         ))
     }
-    val destination = Bitmap.createBitmap(112, 112, Bitmap.Config.ARGB_8888)
+    val destination = createBitmap(112, 112, Bitmap.Config.ARGB_8888)
     return try {
         Canvas(destination).drawBitmap(image, transform, Paint(Paint.FILTER_BITMAP_FLAG))
         destination.packedPixels(bgr = false)

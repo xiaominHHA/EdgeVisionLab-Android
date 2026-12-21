@@ -1,6 +1,7 @@
 package pro.edgevision.lab
 
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import pro.edgevision.lab.vision.FaceDetectionResult
 import kotlin.math.min
 
@@ -45,7 +46,7 @@ internal fun padCrop(image: Bitmap, face: FaceDetectionResult): ByteArray {
     val right = rightF.toInt().coerceIn(left, image.width - 1)
     val bottom = bottomF.toInt().coerceIn(top, image.height - 1)
     val region = Bitmap.createBitmap(image, left, top, right - left + 1, bottom - top + 1)
-    val resized = Bitmap.createScaledBitmap(region, 80, 80, true)
+    val resized = region.scale(80, 80, filter = true)
     return try { resized.packedPixels(bgr = true) } finally {
         if (resized !== region) resized.recycle()
         if (region !== image) region.recycle()
