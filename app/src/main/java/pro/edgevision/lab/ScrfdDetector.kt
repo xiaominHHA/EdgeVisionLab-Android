@@ -8,6 +8,7 @@ import ai.onnxruntime.TensorInfo
 import android.graphics.Bitmap
 import android.os.Trace
 import android.os.SystemClock
+import androidx.core.graphics.scale
 import pro.edgevision.lab.benchmark.ScrfdTimings
 import pro.edgevision.lab.vision.*
 import pro.edgevision.lab.inference.DEFAULT_ORT_THREADS
@@ -178,7 +179,7 @@ internal class ScrfdDetector(
             val height = (bitmap.height * scale).toInt().coerceIn(1, usable)
             val offsetX = if (centered) (SCRFD_SIZE - width) / 2 else 0
             val offsetY = if (centered) (SCRFD_SIZE - height) / 2 else 0
-            val resized = Bitmap.createScaledBitmap(bitmap, width, height, true)
+            val resized = bitmap.scale(width, height, filter = true)
             try {
                 resized.getPixels(pixels, 0, width, 0, 0, width, height)
             } finally {
