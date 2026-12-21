@@ -21,13 +21,15 @@ android {
         manifestPlaceholders["edgeVisionCameraBackpressure"] = cameraBackpressure
         applicationId = "pro.edgevision.lab"
         minSdk = 28
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 2
         versionName = "1.0.0"
         testInstrumentationRunner = "pro.edgevision.lab.ModelParityInstrumentation"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true }
+    // The in-app language picker needs both languages available offline.
+    bundle { language { enableSplit = false } }
 }
 
 dependencies {

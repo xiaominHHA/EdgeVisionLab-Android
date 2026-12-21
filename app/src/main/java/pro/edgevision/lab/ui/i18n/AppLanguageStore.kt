@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.edit
 import java.util.Locale
 
 enum class AppLanguage(val tag: String) {
@@ -38,9 +39,7 @@ object AppLanguageStore {
 
     fun save(context: Context, language: AppLanguage) {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_LANGUAGE, language.tag)
-            .apply()
+            .edit { putString(KEY_LANGUAGE, language.tag) }
     }
 
     private fun systemDefault(context: Context): AppLanguage {
