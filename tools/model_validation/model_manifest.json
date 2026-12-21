@@ -1,0 +1,176 @@
+[
+  {
+    "model": "SCRFD-500M-KPS",
+    "version": "buffalo_s / InsightFace v0.7",
+    "download_url": "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_s.zip",
+    "download_file": "det_500m.onnx",
+    "download_sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+    "onnx_sha256": "5e4447f50245bbd7966bd6c0fa52938c61474a04ec7def48753668a9d8b4ea3a",
+    "channels": "RGB",
+    "normalization": "(pixel - 127.5) / 128",
+    "license": "Pretrained weights: non-commercial research",
+    "conversion": "upstream ONNX",
+    "inputs": [
+      {
+        "name": "input.1",
+        "shape": [
+          1,
+          3,
+          "?",
+          "?"
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "443",
+        "shape": [
+          12800,
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "468",
+        "shape": [
+          3200,
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "493",
+        "shape": [
+          800,
+          1
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "446",
+        "shape": [
+          12800,
+          4
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "471",
+        "shape": [
+          3200,
+          4
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "496",
+        "shape": [
+          800,
+          4
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "449",
+        "shape": [
+          12800,
+          10
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "474",
+        "shape": [
+          3200,
+          10
+        ],
+        "type": "tensor(float)"
+      },
+      {
+        "name": "499",
+        "shape": [
+          800,
+          10
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "class_mapping": null,
+    "archive_member": "det_500m.onnx"
+  },
+  {
+    "model": "MiniFASNetV2",
+    "version": "yakhyo weights release / MiniVision upstream",
+    "download_url": "https://github.com/yakhyo/face-anti-spoofing/releases/download/weights/MiniFASNetV2.onnx",
+    "download_file": "MiniFASNetV2.onnx",
+    "download_sha256": "b32929adc2d9c34b9486f8c4c7bc97c1b69bc0ea9befefc380e4faae4e463907",
+    "onnx_sha256": "b32929adc2d9c34b9486f8c4c7bc97c1b69bc0ea9befefc380e4faae4e463907",
+    "channels": "BGR",
+    "normalization": "float32 pixels 0–255",
+    "license": "Weight-specific redistribution terms unverified",
+    "conversion": "release ONNX; exporter version unavailable",
+    "inputs": [
+      {
+        "name": "input",
+        "shape": [
+          "batch_size",
+          3,
+          80,
+          80
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output",
+        "shape": [
+          "batch_size",
+          3
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "class_mapping": {
+      "0": "attack",
+      "1": "live",
+      "2": "attack"
+    }
+  },
+  {
+    "model": "EdgeFace-XXS",
+    "version": "Idiap e710f4647ac4dde011c13f82224539d24800ab92",
+    "download_url": "https://huggingface.co/Idiap/EdgeFace-XXS/resolve/e710f4647ac4dde011c13f82224539d24800ab92/edgeface_xxs.pt",
+    "download_file": "edgeface_xxs.pt",
+    "download_sha256": "5b6bac48ea660aca185be8a8ac934db2093b51259461721da53c468230bc24c9",
+    "onnx_sha256": "a3f98679b64bdbfc3872fd71df16cdf5d1f57ceec85cb59c59bde426f6463e2a",
+    "channels": "RGB",
+    "normalization": "(pixel / 255 - 0.5) / 0.5",
+    "license": "CC BY-NC-SA 4.0",
+    "conversion": "PyTorch 2.6.0; ONNX 1.17.0; opset 17",
+    "inputs": [
+      {
+        "name": "face",
+        "shape": [
+          1,
+          3,
+          112,
+          112
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "embedding",
+        "shape": [
+          1,
+          512
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "class_mapping": null
+  }
+]

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Global Chrome -->
+    <string name="app_name">EdgeVisionLab</string>
+    <string name="app_subtitle">端侧人脸智能与操作系统感知推理</string>
+    <string name="lang_switch_cd">切换简体中文与英文界面</string>
+    <string name="backend_badge_remote_ipc">REMOTE · IPC</string>
+    <string name="backend_badge_remote_off">REMOTE · 断开</string>
+    <string name="backend_badge_local_ipc">LOCAL · IPC</string>
+    <string name="backend_badge_local">LOCAL</string>
+
+    <!-- Navigation -->
+    <string name="nav_live">实时检测</string>
+    <string name="nav_people">身份管理</string>
+    <string name="nav_system">系统监控</string>
+    <string name="nav_benchmark">性能实验</string>
+    <string name="nav_live_cd">实时视觉分析页面</string>
+    <string name="nav_people_cd">本地身份管理页面</string>
+    <string name="nav_system_cd">系统与 IPC 监控页面</string>
+    <string name="nav_benchmark_cd">性能实验指标页面</string>
+
+    <!-- Common -->
+    <string name="value_unavailable">—</string>
+    <string name="unit_ms">ms</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_frames">帧</string>
+    <string name="unit_percent">%</string>
+    <string name="select_option_cd">选择 %1$s</string>
+
+    <!-- Live Screen -->
+    <string name="live_cam_live">相机运行</string>
+    <string name="live_cam_starting">启动中</string>
+    <string name="live_cam_no_permission">未授权</string>
+    <string name="live_cam_failed">相机异常</string>
+
+    <string name="live_model_ready">SCRFD 就绪</string>
+    <string name="live_model_unavailable">模型未就绪</string>
+    <string name="live_model_disconnected">服务断开</string>
+    <string name="live_model_timeout">推理超时</string>
+    <string name="live_model_failed">推理失败</string>
+
+    <string name="live_det_no_inference">尚未推理</string>
+    <string name="live_det_zero_faces">无人脸</string>
+    <string name="live_det_single_face">1 人脸 · %1$s</string>
+    <string name="live_det_multi_face">%1$d 人脸 · 门控拦截</string>
+
+    <string name="live_notice_model_unavailable">SCRFD 模型未就绪 — 仅保持实时预览，检测与 PAD 推理已暂停</string>
+    <string name="live_notice_failed">检测器初始化或单帧推理失败</string>
+    <string name="live_notice_timeout">推理超时 — 等待下一帧</string>
+    <string name="live_notice_disconnected">推理后端未连接</string>
+
+    <string name="live_camera_failed_title">相机预览不可用</string>
+    <string name="live_camera_failed_detail">CameraX 绑定前置摄像头会话失败，请检查相机状态后重试。</string>
+    <string name="live_retry_preview">重试预览</string>
+
+    <string name="live_permission_title">需要摄像头权限</string>
+    <string name="live_permission_detail">授予前置摄像头权限以开启实时预览，并运行端侧 SCRFD、PAD 与 EdgeFace 推理管线。</string>
+    <string name="live_allow_camera">允许摄像头权限</string>
+    <string name="live_allow_camera_cd">授予摄像头访问权限</string>
+
+    <string name="live_liveness_label">活体检测（PAD）</string>
+    <string name="live_identity_label">身份识别</string>
+    <string name="live_state_idle">空闲</string>
+    <string name="live_state_gated">已门控</string>
+    <string name="live_state_pending">确认中</string>
+    <string name="live_state_live">真人通过</string>
+    <string name="live_state_rejected">疑似攻击</string>
+    <string name="live_state_timeout">超时</string>
+    <string name="live_state_offline">未连接</string>
+    <string name="live_state_no_model">无模型</string>
+    <string name="live_state_failed">失败</string>
+    <string name="live_state_unknown">未匹配身份</string>
+    <string name="live_state_blocked">已拦截</string>
+
+    <string name="live_caption_model_not_ready">模型未就绪</string>
+    <string name="live_caption_awaiting_inference">等待推理输出</string>
+    <string name="live_caption_no_face">画面中无人脸</string>
+    <string name="live_caption_single_face_required">需单人脸通过门控</string>
+    <string name="live_caption_running_pad">执行 PAD 检测</string>
+    <string name="live_caption_score">活体分 %1$s</string>
+    <string name="live_caption_confirmed">连续帧已确认</string>
+    <string name="live_caption_attack">呈现攻击拦截</string>
+    <string name="live_caption_confirming_frames">连续帧确认中</string>
+    <string name="live_caption_backend_deadline">后端超时截止</string>
+    <string name="live_caption_service_unbound">推理服务未绑定</string>
+    <string name="live_caption_pad_missing">缺少 PAD 模型</string>
+    <string name="live_caption_inference_error">推理执行异常</string>
+    <string name="live_caption_no_decision">暂无判定结果</string>
+    <string name="live_caption_matched">命中本地模板</string>
+    <string name="live_caption_no_match">未命中已注册模板</string>
+    <string name="live_caption_pad_rejected">PAD 未通过</string>
+    <string name="live_caption_awaiting_gate">等待活体门控通过</string>
+    <string name="live_caption_awaiting_confirm">等待活体确认</string>
+
+    <string name="live_stage_latency">分阶段耗时</string>
+    <string name="live_stage_req">请求 #%1$d</string>
+    <string name="live_stage_awaiting">等待推理帧</string>
+    <string name="live_stage_idle">推理未激活</string>
+    <string name="live_stage_total">TOTAL</string>
+    <string name="live_stage_scrfd">SCRFD</string>
+    <string name="live_stage_pad">PAD</string>
+    <string name="live_stage_face">EdgeFace</string>
+    <string name="live_stage_other">其他开销</string>
+    <string name="live_stage_ipc">IPC RTT</string>
+    <string name="live_stage_ipc_note">IPC RTT 含远端 PAD + EdgeFace 计算，进度条仅计入额外通信开销</string>
+
+    <!-- People Screen -->
+    <string name="people_section_registry">本地生物特征身份库</string>
+    <string name="people_badge_unavailable">仓库不可用</string>
+    <string name="people_badge_empty">已连接 · 空库</string>
+    <string name="people_badge_connected">本地库已连接</string>
+    <string name="people_metric_enrolled">已注册人数</string>
+    <string name="people_metric_selected">当前选中</string>
+    <string name="people_selected_none">未选择</string>
+    <string name="people_caption_not_ready">身份库未就绪</string>
+    <string name="people_caption_empty">尚未写入模板</string>
+    <string name="people_caption_stored">端侧已存模板</string>
+    <string name="people_caption_inspect">点击列表项查看</string>
+    <string name="people_caption_select">从下方列表选择</string>
+
+    <string name="people_section_enroll">人脸注册</string>
+    <string name="people_enroll_window">活体确认 · 三角度</string>
+    <string name="people_enroll_hint">输入新标识开始注册，或输入已有标识更新模板。快速注册仅使用最近 15 秒内的单帧活体。</string>
+    <string name="people_label_input">身份标识</string>
+    <string name="people_label_placeholder">例如 operator-01</string>
+    <string name="people_btn_enroll">快速注册单帧</string>
+
+    <string name="people_unavailable_title">身份库未就绪</string>
+    <string name="people_unavailable_detail">本地生物特征仓库正在加载或不可用，待仓库响应后启用注册与删除操作。</string>
+    <string name="people_empty_title">暂无已注册人员</string>
+    <string name="people_empty_detail">本地身份库可访问且当前为空。请先在“实时检测”页完成活体确认后，在上方执行注册。</string>
+
+    <string name="people_section_templates">已注册模板列表</string>
+    <string name="people_templates_total">共 %1$d 项</string>
+    <string name="people_section_selected">选中人员详情</string>
+    <string name="people_badge_active">已选中</string>
+    <string name="people_row_label">身份标识</string>
+    <string name="people_row_storage">存储方式</string>
+    <string name="people_row_storage_value">本地模板仓库</string>
+    <string name="people_btn_remove">删除该身份</string>
+    <string name="people_identity_cd">身份 %1$s</string>
+    <string name="people_delete_cd">删除身份 %1$s</string>
+
+    <!-- Mapped backend messages for People -->
+    <string name="people_msg_enrolled">注册成功。</string>
+    <string name="people_msg_deleted">已删除。</string>
+    <string name="people_msg_unavailable">身份库不可用。</string>
+    <string name="people_msg_confirm_live">请先在“实时检测”页确认真人活体，并在 15 秒内返回此处注册。</string>
+    <string name="people_msg_invalid_face">请先采集有效活体人脸再注册。</string>
+    <string name="people_msg_invalid_name">请输入 1 至 40 个字符的标识名称。</string>
+    <string name="people_msg_duplicate_name">该标识已注册。</string>
+    <string name="people_msg_duplicate_face">已存在相似人脸模板。</string>
+
+    <!-- System Screen -->
+    <string name="system_section_topology">进程与执行架构</string>
+    <string name="system_badge_isolated">独立推理进程</string>
+    <string name="system_badge_in_process">进程内执行</string>
+    <string name="system_metric_main_pid">主进程 PID</string>
+    <string name="system_caption_main_pid">UI 与 CameraX 进程</string>
+    <string name="system_metric_worker_pid">Worker PID</string>
+    <string name="system_caption_worker_local">本地进程内执行</string>
+    <string name="system_caption_worker_remote">远端 :inference 进程</string>
+    <string name="system_caption_worker_ipc">等待 IPC 返回</string>
+    <string name="system_caption_worker_infer">等待推理执行</string>
+    <string name="system_backend_mode_label">推理后端运行模式</string>
+    <string name="system_mode_local">LOCAL（本地）</string>
+    <string name="system_mode_remote">REMOTE（Binder）</string>
+
+    <string name="system_section_ipc">Binder 通信通道</string>
+    <string name="system_ipc_disconnected">未连接</string>
+    <string name="system_ipc_idle">已连接 · 待请求</string>
+    <string name="system_ipc_active">已连接 · 通信中</string>
+    <string name="system_ipc_unbound_title">私有推理服务未绑定</string>
+    <string name="system_ipc_unbound_detail">绑定远端 :inference 进程以采集跨进程 Binder 往返耗时（RTT）。</string>
+    <string name="system_btn_connect">连接服务</string>
+    <string name="system_btn_connect_cd">连接远端推理服务</string>
+    <string name="system_ipc_waiting_banner">Binder 服务已连接 — 正在等待远端推理请求（已发送 0 次）。</string>
+    <string name="system_metric_sent">IPC 总请求</string>
+    <string name="system_metric_completed">已完成</string>
+    <string name="system_metric_timed_out">超时</string>
+    <string name="system_row_last_rtt">最近 IPC 往返耗时</string>
+    <string name="system_row_replies">成功 / 失败响应数</string>
+
+    <string name="system_section_scheduler">Camera 与 FrameScheduler（Semaphore）</string>
+    <string name="system_badge_unavailable">待采集</string>
+    <string name="system_badge_active">采集中</string>
+    <string name="system_row_callbacks">Camera 回调次数</string>
+    <string name="system_scheduler_unavailable_title">调度器指标待采集</string>
+    <string name="system_scheduler_unavailable_detail">Semaphore 可用许可与帧调度计数将在“实时检测”相机流启动后上报。未上报状态不等同于 0。</string>
+    <string name="system_semaphore_capacity">Semaphore 许可占用</string>
+    <string name="system_semaphore_in_use">在途 %1$d / 总计 %2$d</string>
+    <string name="system_metric_permits">可用许可数</string>
+    <string name="system_metric_in_flight">在途任务数</string>
+    <string name="system_metric_processed">已处理帧数</string>
+    <string name="system_metric_dropped">丢弃帧数</string>
+    <string name="system_caption_app_rejects">应用层调度丢弃</string>
+    <string name="system_row_reject_ratio">调度器丢帧占比</string>
+
+    <!-- Benchmark Screen -->
+    <string name="bench_section_empty">性能实验</string>
+    <string name="bench_badge_no_samples">尚无样本</string>
+    <string name="bench_empty_title">尚无测试样本</string>
+    <string name="bench_empty_detail">在 %1$s 模式下运行“实时检测”后，将自动统计端到端 P50 / P95 延迟、有效推理帧率、应用层丢帧率及 Binder IPC P95。无数据时不生成虚假曲线。</string>
+    <string name="bench_section_summary">实验遥测汇总</string>
+    <string name="bench_badge_samples">%1$d 样本 · %2$s</string>
+    <string name="bench_metric_fps">有效推理帧率</string>
+    <string name="bench_metric_samples">样本数量</string>
+    <string name="bench_metric_p50">P50 延迟</string>
+    <string name="bench_metric_p95">P95 延迟</string>
+    <string name="bench_metric_drop_rate">应用层丢帧率</string>
+    <string name="bench_caption_app_drops">应用层调度丢弃</string>
+    <string name="bench_metric_ipc_p95">IPC P95</string>
+    <string name="bench_caption_remote_only">仅 Remote 模式有效</string>
+    <string name="bench_caption_binder_p95">Binder RTT P95</string>
+
+    <string name="bench_section_latency">延迟百分位分布</string>
+    <string name="bench_unit_milliseconds">单位：毫秒 (ms)</string>
+    <string name="bench_bar_e2e_p50">端到端 P50</string>
+    <string name="bench_bar_e2e_p95">端到端 P95</string>
+    <string name="bench_bar_ipc_p95">IPC P95</string>
+
+    <string name="bench_section_integrity">调度器交付完整性</string>
+    <string name="bench_dropped_pct">丢弃 %1$s</string>
+
+    <string name="bench_section_controls">受控实验控制台</string>
+    <string name="bench_badge_recording">录制中 · %1$ds</string>
+    <string name="bench_badge_ready">就绪</string>
+    <string name="bench_label_scenario">实验场景标签</string>
+    <string name="bench_label_duration">采集时长</string>
+    <string name="bench_label_backend">推理后端模式</string>
+    <string name="bench_scenario_live">真人活体</string>
+    <string name="bench_scenario_photo">照片回放</string>
+    <string name="bench_scenario_video">视频回放</string>
+    <string name="bench_scenario_multi">多人脸</string>
+    <string name="bench_btn_start_run">开始 %1$d 秒实验</string>
+    <string name="bench_btn_stop_run">停止实验（剩余 %1$ds）</string>
+    <string name="bench_section_history">已保存实验记录</string>
+    <string name="bench_history_count">共 %1$d 份</string>
+    <string name="bench_history_empty">尚无已保存的 CSV 实验记录。点击上方“开始实验”即可无 300 帧上限采集并自动原子写入 totals 文件。</string>
+    <string name="bench_btn_export">导出 CSV</string>
+    <string name="bench_export_chooser">导出 EdgeVisionLab 实验 CSV</string>
+    <string name="bench_export_failed">无法分享 CSV 文件</string>
+
+    <!-- Live Recording Banner -->
+    <string name="live_rec_banner">录制中 %1$02d:%2$02d · %3$s</string>
+    <string name="live_rec_stop">停止</string>
+
+    <!-- System OS Resource Telemetry -->
+    <string name="system_section_resources">进程资源监控（CPU / PSS / 线程）</string>
+    <string name="system_badge_sampling">2秒采样</string>
+    <string name="system_res_main_label">主进程（PID %1$d）</string>
+    <string name="system_res_worker_label">独立推理进程（PID %1$d）</string>
+    <string name="system_res_cpu">CPU 占用</string>
+    <string name="system_res_pss">PSS 内存</string>
+    <string name="system_res_threads">线程数</string>
+    <string name="system_res_cpu_trend">CPU 趋势曲线（100% = 单核满载）</string>
+    <string name="system_res_worker_idle">切换至 Remote 模式并运行推理后，可实时对照独立 :inference 进程的 CPU 与 PSS 内存开销。</string>
+    <string name="unit_mb">MB</string>
+    <string name="pose_begin">开始多角度注册</string>
+    <string name="pose_replace">验证本人并更新多角度模板</string>
+    <string name="pose_hint">请单独入镜。完成三个角度后自动加密保存在本机，切换页面可取消。</string>
+    <string name="pose_update_hint">正脸须匹配原身份，成功后仅写入所选场景，其他场景保留。切换页面可取消。</string>
+    <string name="pose_mismatch">正脸未匹配原身份，原模板已保留。</string>
+    <string name="pose_expired">采集超过 45 秒，未保存更改。</string>
+    <string name="pose_wait">请单独入镜，等待活体确认</string>
+    <string name="pose_front">正对镜头，保持不动</string>
+    <string name="pose_side">缓慢向任一侧转头，稍作停留</string>
+    <string name="pose_other">缓慢转向另一侧，稍作停留</string>
+    <string name="pose_confirming">正在核对</string>
+    <string name="focus_multiple">多人入镜</string>
+    <string name="focus_hint">绿框为主目标，请单独入镜后识别</string>
+    <string name="quality_dark">光线偏暗，请面向光源</string>
+    <string name="quality_bright">曝光偏高，请避开直射光</string>
+    <string name="quality_blur">画面模糊，请保持稳定</string>
+    <string name="quality_glare">眼周有强光，请调整光源角度</string>
+    <string name="look_saved">已保存 · %1$s</string>
+    <string name="look_append">验证本人并添加此场景</string>
+    <string name="look_default">常规</string>
+    <string name="look_glasses">戴眼镜</string>
+    <string name="look_without">不戴眼镜</string>
+    <string name="look_delete_title">删除“%1$s”？</string>
+    <string name="look_delete_detail">将从本机删除该身份所有场景的模板，删除后无法恢复。</string>
+    <string name="look_delete">删除全部场景</string>
+    <string name="cadence_title">动态调频</string>
+    <string name="cadence_on">按 CPU、热状态和处理耗时调频 · 最近间隔 %1$d ms · 主动跳过 %2$d 帧</string>
+    <string name="cadence_off">固定单许可 · 忙时丢帧</string>
+</resources>

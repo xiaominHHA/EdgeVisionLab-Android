@@ -1,0 +1,17 @@
+EdgeVisionLab
+Copyright 2026 EdgeVisionLab contributors
+
+Original source, documentation and vector launcher artwork are licensed
+under the Apache License, Version 2.0.
+
+The Gradle Wrapper scripts and JAR come from the Gradle project.
+Copyright the original authors. Apache License, Version 2.0.
+The wrapper JAR includes META-INF/LICENSE.
+https://github.com/gradle/gradle
+
+The offline report generator includes the Plotly.js MIT notice from
+benchmark/scripts/PLOTLY_JS_LICENSE.txt when it embeds Plotly.js.
+Copyright (c) 2016-2024 Plotly Technologies Inc.
+
+Model files are obtained separately and are not part of this distribution.
+For model sources and dependency terms see docs/PRIVACY_AND_LICENSES.md.

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Global Chrome -->
+    <string name="app_name">EdgeVisionLab</string>
+    <string name="app_subtitle">On-device Face Intelligence &amp; OS-aware Inference</string>
+    <string name="lang_switch_cd">Switch language between Chinese and English</string>
+    <string name="backend_badge_remote_ipc">REMOTE · IPC</string>
+    <string name="backend_badge_remote_off">REMOTE · OFF</string>
+    <string name="backend_badge_local_ipc">LOCAL · IPC</string>
+    <string name="backend_badge_local">LOCAL</string>
+
+    <!-- Navigation -->
+    <string name="nav_live">Live</string>
+    <string name="nav_people">People</string>
+    <string name="nav_system">System</string>
+    <string name="nav_benchmark">Benchmark</string>
+    <string name="nav_live_cd">Live vision analysis</string>
+    <string name="nav_people_cd">Local identity registry</string>
+    <string name="nav_system_cd">OS and IPC instrumentation</string>
+    <string name="nav_benchmark_cd">Performance benchmark metrics</string>
+
+    <!-- Common -->
+    <string name="value_unavailable">—</string>
+    <string name="unit_ms">ms</string>
+    <string name="unit_fps">fps</string>
+    <string name="unit_frames">frames</string>
+    <string name="unit_percent">%</string>
+    <string name="select_option_cd">Select %1$s</string>
+
+    <!-- Live Screen -->
+    <string name="live_cam_live">CAM LIVE</string>
+    <string name="live_cam_starting">STARTING</string>
+    <string name="live_cam_no_permission">NO PERMISSION</string>
+    <string name="live_cam_failed">CAM FAILED</string>
+
+    <string name="live_model_ready">SCRFD READY</string>
+    <string name="live_model_unavailable">NO MODEL</string>
+    <string name="live_model_disconnected">DISCONNECTED</string>
+    <string name="live_model_timeout">TIMEOUT</string>
+    <string name="live_model_failed">FAILED</string>
+
+    <string name="live_det_no_inference">NO INFERENCE</string>
+    <string name="live_det_zero_faces">0 FACES</string>
+    <string name="live_det_single_face">1 FACE · %1$s</string>
+    <string name="live_det_multi_face">%1$d FACES · GATED</string>
+
+    <string name="live_notice_model_unavailable">SCRFD model unavailable — live preview only, inference disabled</string>
+    <string name="live_notice_failed">Detector initialization or frame inference failed</string>
+    <string name="live_notice_timeout">Inference timed out — awaiting next frame</string>
+    <string name="live_notice_disconnected">Inference backend disconnected</string>
+
+    <string name="live_camera_failed_title">Camera preview unavailable</string>
+    <string name="live_camera_failed_detail">CameraX failed to bind the front camera session. Check camera availability and retry.</string>
+    <string name="live_retry_preview">Retry preview</string>
+
+    <string name="live_permission_title">Camera Access Required</string>
+    <string name="live_permission_detail">Grant front-camera permission to start live preview and on-device SCRFD / PAD / EdgeFace analysis.</string>
+    <string name="live_allow_camera">Allow camera</string>
+    <string name="live_allow_camera_cd">Allow camera access</string>
+
+    <string name="live_liveness_label">Liveness (PAD)</string>
+    <string name="live_identity_label">Identity</string>
+    <string name="live_state_idle">Idle</string>
+    <string name="live_state_gated">Gated</string>
+    <string name="live_state_pending">Pending</string>
+    <string name="live_state_live">Live</string>
+    <string name="live_state_rejected">Rejected</string>
+    <string name="live_state_timeout">Timeout</string>
+    <string name="live_state_offline">Offline</string>
+    <string name="live_state_no_model">No Model</string>
+    <string name="live_state_failed">Failed</string>
+    <string name="live_state_unknown">Unknown</string>
+    <string name="live_state_blocked">Blocked</string>
+
+    <string name="live_caption_model_not_ready">Model not ready</string>
+    <string name="live_caption_awaiting_inference">Awaiting inference</string>
+    <string name="live_caption_no_face">No face in frame</string>
+    <string name="live_caption_single_face_required">Single face required</string>
+    <string name="live_caption_running_pad">Running PAD check</string>
+    <string name="live_caption_score">Score %1$s</string>
+    <string name="live_caption_confirmed">Confirmed</string>
+    <string name="live_caption_attack">Presentation attack</string>
+    <string name="live_caption_confirming_frames">Confirming frames</string>
+    <string name="live_caption_backend_deadline">Backend deadline</string>
+    <string name="live_caption_service_unbound">Service unbound</string>
+    <string name="live_caption_pad_missing">PAD model missing</string>
+    <string name="live_caption_inference_error">Inference error</string>
+    <string name="live_caption_no_decision">No active decision</string>
+    <string name="live_caption_matched">Matched template</string>
+    <string name="live_caption_no_match">No matching template</string>
+    <string name="live_caption_pad_rejected">PAD rejected</string>
+    <string name="live_caption_awaiting_gate">Awaiting live gate</string>
+    <string name="live_caption_awaiting_confirm">Awaiting confirmation</string>
+
+    <string name="live_stage_latency">Stage Latency</string>
+    <string name="live_stage_req">REQ #%1$d</string>
+    <string name="live_stage_awaiting">AWAITING FRAME</string>
+    <string name="live_stage_idle">INFERENCE IDLE</string>
+    <string name="live_stage_total">TOTAL</string>
+    <string name="live_stage_scrfd">SCRFD</string>
+    <string name="live_stage_pad">PAD</string>
+    <string name="live_stage_face">EdgeFace</string>
+    <string name="live_stage_other">Other</string>
+    <string name="live_stage_ipc">IPC RTT</string>
+    <string name="live_stage_ipc_note">IPC RTT includes remote PAD + EdgeFace; bar counts IPC overhead separately</string>
+
+    <!-- People Screen -->
+    <string name="people_section_registry">Local Biometric Registry</string>
+    <string name="people_badge_unavailable">STORE UNAVAILABLE</string>
+    <string name="people_badge_empty">STORE READY · EMPTY</string>
+    <string name="people_badge_connected">STORE CONNECTED</string>
+    <string name="people_metric_enrolled">Enrolled Identities</string>
+    <string name="people_metric_selected">Selected Identity</string>
+    <string name="people_selected_none">None</string>
+    <string name="people_caption_not_ready">Store not ready</string>
+    <string name="people_caption_empty">No templates stored</string>
+    <string name="people_caption_stored">On-device templates</string>
+    <string name="people_caption_inspect">Tap row to inspect</string>
+    <string name="people_caption_select">Select from registry</string>
+
+    <string name="people_section_enroll">Face enrollment</string>
+    <string name="people_enroll_window">3 VIEWS · LIVE</string>
+    <string name="people_enroll_hint">Enter a new label or reuse one to update it. Quick enrollment uses one live frame from the last 15 seconds.</string>
+    <string name="people_label_input">Identity label</string>
+    <string name="people_label_placeholder">e.g. operator-01</string>
+    <string name="people_btn_enroll">Quick enrollment</string>
+
+    <string name="people_unavailable_title">Identity store not ready</string>
+    <string name="people_unavailable_detail">The local biometric repository is loading or unavailable. Enrollment and deletion remain disabled until the store responds.</string>
+    <string name="people_empty_title">No enrolled identities</string>
+    <string name="people_empty_detail">The local identity store is accessible with no templates yet. Confirm a live face on Live and enroll above to enable recognition.</string>
+
+    <string name="people_section_templates">Registered Templates</string>
+    <string name="people_templates_total">%1$d TOTAL</string>
+    <string name="people_section_selected">Selected Identity</string>
+    <string name="people_badge_active">ACTIVE</string>
+    <string name="people_row_label">Label</string>
+    <string name="people_row_storage">Storage</string>
+    <string name="people_row_storage_value">Local template store</string>
+    <string name="people_btn_remove">Remove identity</string>
+    <string name="people_identity_cd">Identity %1$s</string>
+    <string name="people_delete_cd">Delete %1$s</string>
+
+    <!-- Mapped backend messages for People -->
+    <string name="people_msg_enrolled">Enrolled.</string>
+    <string name="people_msg_deleted">Deleted.</string>
+    <string name="people_msg_unavailable">Identity store unavailable.</string>
+    <string name="people_msg_confirm_live">Confirm a live face on Live, then return here within 15 seconds.</string>
+    <string name="people_msg_invalid_face">Capture a valid live face before enrolling.</string>
+    <string name="people_msg_invalid_name">Enter a name of 1 to 40 characters.</string>
+    <string name="people_msg_duplicate_name">That name is already enrolled.</string>
+    <string name="people_msg_duplicate_face">A similar face is already enrolled.</string>
+
+    <!-- System Screen -->
+    <string name="system_section_topology">Process &amp; Execution Topology</string>
+    <string name="system_badge_isolated">ISOLATED WORKER</string>
+    <string name="system_badge_in_process">IN-PROCESS</string>
+    <string name="system_metric_main_pid">Main PID</string>
+    <string name="system_caption_main_pid">UI &amp; CameraX process</string>
+    <string name="system_metric_worker_pid">Worker PID</string>
+    <string name="system_caption_worker_local">Local execution</string>
+    <string name="system_caption_worker_remote">Remote :inference</string>
+    <string name="system_caption_worker_ipc">Awaiting IPC reply</string>
+    <string name="system_caption_worker_infer">Awaiting inference</string>
+    <string name="system_backend_mode_label">INFERENCE BACKEND MODE</string>
+    <string name="system_mode_local">LOCAL</string>
+    <string name="system_mode_remote">REMOTE (BINDER)</string>
+
+    <string name="system_section_ipc">Binder IPC Channel</string>
+    <string name="system_ipc_disconnected">DISCONNECTED</string>
+    <string name="system_ipc_idle">CONNECTED · IDLE</string>
+    <string name="system_ipc_active">CONNECTED · ACTIVE</string>
+    <string name="system_ipc_unbound_title">Private inference service unbound</string>
+    <string name="system_ipc_unbound_detail">Bind the remote :inference process to measure cross-process Binder RTT.</string>
+    <string name="system_btn_connect">Connect</string>
+    <string name="system_btn_connect_cd">Connect inference service</string>
+    <string name="system_ipc_waiting_banner">Binder service connected — awaiting remote inference requests (0 sent).</string>
+    <string name="system_metric_sent">Sent</string>
+    <string name="system_metric_completed">Completed</string>
+    <string name="system_metric_timed_out">Timed Out</string>
+    <string name="system_row_last_rtt">Last IPC round-trip</string>
+    <string name="system_row_replies">Replies succeeded / failed</string>
+
+    <string name="system_section_scheduler">Camera &amp; FrameScheduler (Semaphore)</string>
+    <string name="system_badge_unavailable">UNAVAILABLE</string>
+    <string name="system_badge_active">ACTIVE</string>
+    <string name="system_row_callbacks">Camera analyzer callbacks</string>
+    <string name="system_scheduler_unavailable_title">Scheduler telemetry unavailable</string>
+    <string name="system_scheduler_unavailable_detail">Semaphore permit counts and frame dispatch counters populate once the Live camera analyzer delivers frames. Absent state is not zero.</string>
+    <string name="system_semaphore_capacity">SEMAPHORE PERMIT CAPACITY</string>
+    <string name="system_semaphore_in_use">%1$d / %2$d IN USE</string>
+    <string name="system_metric_permits">Available Permits</string>
+    <string name="system_metric_in_flight">In-Flight Tasks</string>
+    <string name="system_metric_processed">Processed Frames</string>
+    <string name="system_metric_dropped">Dropped Frames</string>
+    <string name="system_caption_app_rejects">App-level rejections</string>
+    <string name="system_row_reject_ratio">Scheduler rejection ratio</string>
+
+    <!-- Benchmark Screen -->
+    <string name="bench_section_empty">Performance Benchmark</string>
+    <string name="bench_badge_no_samples">NO SAMPLES</string>
+    <string name="bench_empty_title">No benchmark samples recorded</string>
+    <string name="bench_empty_detail">Run Live vision inference in %1$s mode to collect real latency percentiles (P50 / P95), effective FPS, app-level drop rate, and Binder IPC P95. Synthetic curves are never displayed.</string>
+    <string name="bench_section_summary">Session Telemetry Summary</string>
+    <string name="bench_badge_samples">%1$d SAMPLES · %2$s</string>
+    <string name="bench_metric_fps">Effective FPS</string>
+    <string name="bench_metric_samples">Samples</string>
+    <string name="bench_metric_p50">P50 Latency</string>
+    <string name="bench_metric_p95">P95 Latency</string>
+    <string name="bench_metric_drop_rate">Drop Rate</string>
+    <string name="bench_caption_app_drops">App scheduler drops</string>
+    <string name="bench_metric_ipc_p95">IPC P95</string>
+    <string name="bench_caption_remote_only">Remote mode only</string>
+    <string name="bench_caption_binder_p95">Binder RTT P95</string>
+
+    <string name="bench_section_latency">Latency Percentile Profile</string>
+    <string name="bench_unit_milliseconds">UNIT: MILLISECONDS</string>
+    <string name="bench_bar_e2e_p50">E2E P50</string>
+    <string name="bench_bar_e2e_p95">E2E P95</string>
+    <string name="bench_bar_ipc_p95">IPC P95</string>
+
+    <string name="bench_section_integrity">Scheduler Delivery Integrity</string>
+    <string name="bench_dropped_pct">%1$s DROPPED</string>
+
+    <string name="bench_section_controls">Experiment Control</string>
+    <string name="bench_badge_recording">REC · %1$ds</string>
+    <string name="bench_badge_ready">READY</string>
+    <string name="bench_label_scenario">SCENARIO TAG</string>
+    <string name="bench_label_duration">CAPTURE DURATION</string>
+    <string name="bench_label_backend">BACKEND MODE</string>
+    <string name="bench_scenario_live">Live Face</string>
+    <string name="bench_scenario_photo">Photo Replay</string>
+    <string name="bench_scenario_video">Video Replay</string>
+    <string name="bench_scenario_multi">Multi-Face</string>
+    <string name="bench_btn_start_run">Start %1$ds Experiment</string>
+    <string name="bench_btn_stop_run">Stop Experiment (%1$ds)</string>
+    <string name="bench_section_history">Saved Experiment Runs</string>
+    <string name="bench_history_count">%1$d FILES</string>
+    <string name="bench_history_empty">No saved CSV runs yet. Start an experiment above to record unlimited frames with atomic totals export.</string>
+    <string name="bench_btn_export">Export CSV</string>
+    <string name="bench_export_chooser">Export EdgeVisionLab CSV</string>
+    <string name="bench_export_failed">Unable to share CSV file</string>
+
+    <!-- Live Recording Banner -->
+    <string name="live_rec_banner">REC %1$02d:%2$02d · %3$s</string>
+    <string name="live_rec_stop">STOP</string>
+
+    <!-- System OS Resource Telemetry -->
+    <string name="system_section_resources">Process Resources (CPU / PSS / Threads)</string>
+    <string name="system_badge_sampling">2S SAMPLE</string>
+    <string name="system_res_main_label">Main Process (PID %1$d)</string>
+    <string name="system_res_worker_label">Worker Process (PID %1$d)</string>
+    <string name="system_res_cpu">CPU</string>
+    <string name="system_res_pss">PSS Memory</string>
+    <string name="system_res_threads">Threads</string>
+    <string name="system_res_cpu_trend">CPU UTILIZATION TREND (100% = 1 CORE)</string>
+    <string name="system_res_worker_idle">Switch to Remote mode and run inference to compare isolated :inference process CPU &amp; PSS.</string>
+    <string name="unit_mb">MB</string>
+    <string name="pose_begin">Start multi-angle enrollment</string>
+    <string name="pose_replace">Verify and replace my templates</string>
+    <string name="pose_hint">Only one person in view. Three views save automatically on this device. Switch tabs to cancel.</string>
+    <string name="pose_update_hint">The front view must match the existing identity. Only the selected appearance will change. Switch tabs to cancel.</string>
+    <string name="pose_mismatch">Front view did not match. Original templates kept.</string>
+    <string name="pose_expired">45 seconds elapsed. No changes saved.</string>
+    <string name="pose_wait">One person only · waiting for liveness</string>
+    <string name="pose_front">Face forward and hold still</string>
+    <string name="pose_side">Turn slightly to either side and hold</string>
+    <string name="pose_other">Turn to the opposite side and hold</string>
+    <string name="pose_confirming">Verifying</string>
+    <string name="focus_multiple">Multiple faces</string>
+    <string name="focus_hint">Green marks preview focus. One face required.</string>
+    <string name="quality_dark">Face the light</string>
+    <string name="quality_bright">Move out of direct light</string>
+    <string name="quality_blur">Hold still and let the camera focus</string>
+    <string name="quality_glare">Bright eye area · change the lighting angle</string>
+    <string name="look_saved">Saved views · %1$s</string>
+    <string name="look_append">Verify and add this appearance</string>
+    <string name="look_default">General</string>
+    <string name="look_glasses">Glasses</string>
+    <string name="look_without">No glasses</string>
+    <string name="look_delete_title">Delete %1$s?</string>
+    <string name="look_delete_detail">All appearances for this identity will be deleted from this device. This cannot be undone.</string>
+    <string name="look_delete">Delete all views</string>
+    <string name="cadence_title">Adaptive analysis</string>
+    <string name="cadence_on">CPU, thermal and latency feedback · Last interval %1$d ms · Skipped %2$d</string>
+    <string name="cadence_off">Fixed single permit · Drop frames while busy</string>
+</resources>

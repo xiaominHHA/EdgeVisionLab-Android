@@ -1,0 +1,155 @@
+name: Android CI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Android SDK 36
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - name: Build, test and lint
+        run: >-
+          ./gradlew --no-daemon --console=plain --stacktrace
+          :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+          :core:vision:test :core:inference:test :core:benchmark:test
+      - name: Verify distribution APK
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          python - "$apk" <<'PY'
+          from pathlib import PurePosixPath
+          import sys
+          import zipfile
+
+          excluded = {".onnx", ".pt", ".pth", ".tflite", ".f32", ".sqlite", ".db",
+                      ".jks", ".keystore", ".pem", ".p12", ".mp4", ".webm"}
+          with zipfile.ZipFile(sys.argv[1]) as apk:
+              private = [name for name in apk.namelist()
+                         if PurePosixPath(name).suffix.lower() in excluded]
+          if private:
+              raise SystemExit(f"Unexpected private or model files in APK: {private}")
+          PY
+          python tools/check_distribution.py --apk "$apk"
+          mkdir -p dist
+          cp "$apk" dist/app-debug.apk
+          (cd dist && sha256sum app-debug.apk > SHA256SUMS)
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results-debug.*
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgevisionlab-debug
+          path: |
+            dist/app-debug.apk
+            dist/SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload instrumentation APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgevisionlab-instrumentation
+          path: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          retention-days: 7
+          if-no-files-found: error
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax and model-free tool tests
+        run: |
+          python -m compileall -q benchmark/scripts tools/model_validation
+          python tools/check_distribution.py
+          python -m unittest discover -s benchmark/tests -v
+
+  emulator:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: edgevisionlab-debug
+          path: artifacts
+      - uses: actions/download-artifact@v4
+        with:
+          name: edgevisionlab-instrumentation
+          path: artifacts
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify model-free YUV parity and Binder restart
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install artifacts/app-debug.apk
+            adb install artifacts/app-debug-androidTest.apk
+            adb shell am instrument -r -w -e quality true pro.edgevision.lab.test/pro.edgevision.lab.ModelParityInstrumentation > quality.log
+            cat quality.log
+            grep -F 'eyewear profiles' quality.log
+            tr -d '\r' < quality.log | grep -Fx 'INSTRUMENTATION_CODE: -1'
+            adb shell am instrument -r -w -e camera true pro.edgevision.lab.test/pro.edgevision.lab.ModelParityInstrumentation > instrumentation.log
+            cat instrumentation.log
+            grep -F 'PASS YUV crop, stride and pixel parity' instrumentation.log
+            tr -d '\r' < instrumentation.log | grep -Fx 'INSTRUMENTATION_CODE: -1'
+            adb shell am instrument -r -w -e binderRecovery true pro.edgevision.lab.test/pro.edgevision.lab.ModelParityInstrumentation > binder-recovery.log
+            cat binder-recovery.log
+            grep -F 'PASS Binder idle-worker recovery status=MODEL_UNAVAILABLE' binder-recovery.log
+            tr -d '\r' < binder-recovery.log | grep -Fx 'INSTRUMENTATION_CODE: -1'
+            adb shell am instrument -r -w -e binderInFlight true pro.edgevision.lab.test/pro.edgevision.lab.ModelParityInstrumentation > binder-in-flight.log
+            cat binder-in-flight.log
+            grep -F 'PASS Binder in-flight recovery cycles=3 recovered_status=MODEL_UNAVAILABLE' binder-in-flight.log
+            tr -d '\r' < binder-in-flight.log | grep -Fx 'INSTRUMENTATION_CODE: -1'
+      - name: Upload instrumentation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-instrumentation
+          path: |
+            instrumentation.log
+            quality.log
+            binder-recovery.log
+            binder-in-flight.log
+          if-no-files-found: ignore
+          retention-days: 7
